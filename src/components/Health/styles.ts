@@ -39,21 +39,34 @@ export const ModalTitle = styled.h2`
 
 export const ModalSubtitle = styled.h4`
   margin-bottom: 8px;
-  color: #000000;
 `;
 
 export const ModalDescription = styled.div`
   margin-bottom: 15px;
   font-size: 14px;
-  color: #000000;
+`;
 
-  ul, li {
-    color: #000000;
+export const UlExperiencia = styled.ul `
+    text-align: center;
+
+    li{
+    margin: 12px 0px 8px 18px;
+  }
+`;
+
+export const UlFormacao = styled.ul `
+  li{
+    margin: 6px 0px 0px 18px;
+    text-decoration: none;
+
+    ul{
+      list-style-type: none;
+    }
   }
 `;
 
 export const CloseButton = styled.button`
-  background: #0083ff;
+  background: rgb(212, 78, 212);
   color: #fff;
   border: none;
   padding: 8px 12px;
@@ -61,6 +74,6 @@ export const CloseButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: #0066cc;
+    background: #07c4aa;
   }
 `;

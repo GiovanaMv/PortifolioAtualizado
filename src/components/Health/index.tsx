@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPerfil } from "../../services/api";
 import { FolderSection } from "../FolderSection/FolderSection";
-import { CloseButton, ModalBox, ModalDescription, ModalSubtitle, ModalTitle, Overlay, Wrapper } from "./styles";
+import { CloseButton, ModalBox, ModalDescription, ModalTitle, Overlay, UlExperiencia, UlFormacao, Wrapper } from "./styles";
 
 interface ExperienciaSaude {
   id: number;
@@ -56,7 +56,7 @@ function Health() {
         bgColor="#ffc7c7"
         color="#961100"
         height="90px"
-        onClick={() => openModal("formacao")} 
+        onClick={() => openModal("formacao")}
       />
 
       <FolderSection
@@ -70,44 +70,44 @@ function Health() {
       />
 
       {modalOpen && (
-  <Overlay>
-    <ModalBox>
-      <ModalTitle>{modalOpen}</ModalTitle>
-      <ModalSubtitle>
-        {modalOpen === "formacao" ? "Formações na área da saúde" : "Experiências profissionais"}
-      </ModalSubtitle>
+        <Overlay>
+          <ModalBox>
+            <ModalTitle>
+              {modalOpen === "formacao" && "Formações na área da Saúde"}
+              {modalOpen === "experiencia" && "Experiências na área da Saúde"}
+            </ModalTitle>
 
-      <ModalDescription>
-        {modalOpen === "experiencia" && (
-          <ul>
-            {perfil?.experienciasSaude.map(exp => (
-              <li key={exp.id}>
-                <strong>{exp.empresa}</strong> — {exp.funcao} ({exp.ano})
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {modalOpen === "formacao" && (
-          <ul>
-            {perfil?.formacoesSaude.map(form => (
-              <li key={form.id}>
-                <strong>{form.instituicao}</strong> ({form.ano})
-                <ul>
-                  {form.cursos.map((curso, idx) => (
-                    <li key={idx}>{curso}</li>
+            <ModalDescription>
+              {modalOpen === "experiencia" && (
+                <UlExperiencia>
+                  {perfil?.experienciasSaude.map(exp => (
+                    <li key={exp.id}>
+                      <strong>{exp.empresa} - ({exp.ano})</strong><br/> {exp.funcao} 
+                    </li>
                   ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        )}
-      </ModalDescription>
+                </UlExperiencia>
+              )}
 
-      <CloseButton onClick={() => setModalOpen(null)}>Fechar</CloseButton>
-    </ModalBox>
-  </Overlay>
-)}
+              {modalOpen === "formacao" && (
+                <UlFormacao>
+                  {perfil?.formacoesSaude.map(form => (
+                    <li key={form.id}>
+                      <strong>{form.instituicao} - ({form.ano})</strong> 
+                      <ul>
+                        {form.cursos.map((curso, idx) => (
+                          <li key={idx}>{curso}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </UlFormacao>
+              )}
+            </ModalDescription>
+
+            <CloseButton onClick={() => setModalOpen(null)}>Fechar</CloseButton>
+          </ModalBox>
+        </Overlay>
+      )}
     </Wrapper>
   );
 }

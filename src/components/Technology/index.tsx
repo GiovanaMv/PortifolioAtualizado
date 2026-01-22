@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPerfil } from "../../services/api";
 import { FolderSection } from "../FolderSection/FolderSection";
-import { CloseButton, ModalBox, ModalDescription, ModalTitle, Overlay, Wrapper } from "./styles";
+import { CloseButton, DivExperiencia, DivFormacao, ItensHabilidades, ModalBox, ModalDescription, ModalTitle, Overlay, Wrapper } from "./styles";
 
 interface FormacaoTecnologia {
   id: number;
@@ -17,10 +17,16 @@ interface ExperienciaTecnologia {
   ano: string;
 }
 
+interface HabilidadeTecnica {
+  id: number;
+  grupo: string;
+  itens: string[];
+}
+
 interface Perfil {
   formacoesTecnologia: FormacaoTecnologia[];
   experienciasTecnologia: ExperienciaTecnologia[];
-  habilidadesTecnicas: string[];
+  habilidadesTecnicas: HabilidadeTecnica[];
 }
 
 function Technology() {
@@ -84,45 +90,54 @@ function Technology() {
         <Overlay>
           <ModalBox>
             <ModalTitle>
-              {modalOpen === "formacao" && "Formações em tecnologia"}
-              {modalOpen === "experiencia" && "Experiências em tecnologia"}
-              {modalOpen === "habilidades" && "Habilidades técnicas"}
+              {modalOpen === "formacao" && "Formações em Tecnologia"}
+              {modalOpen === "experiencia" && "Experiências em Tecnologia"}
+              {modalOpen === "habilidades" && "Habilidades Técnicas"}
             </ModalTitle>
-
 
             <ModalDescription>
               {modalOpen === "formacao" && (
                 <div>
                   {perfil?.formacoesTecnologia.map(form => (
-                    <div key={form.id} style={{ marginBottom: "12px", textAlign: "left" }}>
-                      <strong>{form.instituicao}</strong> ({form.ano})
+                    <DivFormacao key={form.id}>
+                      <li><strong>{form.instituicao} - ({form.ano})</strong> </li>
                       <ul style={{ marginTop: "4px" }}>
                         {form.cursos.map((curso, idx) => (
                           <li key={idx}>{curso}</li>
                         ))}
                       </ul>
-                    </div>
+                    </DivFormacao>
                   ))}
                 </div>
               )}
 
-
               {modalOpen === "experiencia" && (
                 <div>
                   {perfil?.experienciasTecnologia.map(exp => (
-                    <div key={exp.id} style={{ marginBottom: "8px", textAlign: "left" }}>
-                      <strong>{exp.empresa}</strong> — {exp.funcao} ({exp.ano})
-                    </div>
+                    <DivExperiencia key={exp.id}>
+                      <ul>
+                        <li>
+                          <strong>{exp.empresa} - ({exp.ano})</strong> <br /> {exp.funcao}
+                        </li>
+                      </ul>
+                    </DivExperiencia>
                   ))}
                 </div>
               )}
 
               {modalOpen === "habilidades" && (
-                <ul style={{ textAlign: "left" }}>
-                  {perfil?.habilidadesTecnicas.map((hab, idx) => (
-                    <li key={idx}>{hab}</li>
+                <ItensHabilidades>
+                  {perfil?.habilidadesTecnicas.map(hab => (
+                    <li key={hab.id}>
+                      <strong>{hab.grupo}</strong>
+                      <ul>
+                        {hab.itens.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    </li>
                   ))}
-                </ul>
+                </ItensHabilidades>
               )}
 
             </ModalDescription>

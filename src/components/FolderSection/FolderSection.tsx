@@ -40,14 +40,14 @@ const FolderContainer = styled.div<{ $hasHover: boolean; $bgColor: string; $heig
     width: 150px;
 `;
 
-export const FolderLink = styled.a<{ bgColor: string; height: string, color: string }>`
+export const FolderLink = styled.a<{ $bgColor: string; $height: string, $color: string }>`
   position: absolute;
   width: 220px;
   padding: 15px;
   border-radius: 20px;
-  color: ${({ color }) => color};
-  background-color: ${({ bgColor }) => bgColor};
-  height: ${({ height }) => height};
+  color: ${({ $color }) => $color};
+  background-color: ${({ $bgColor }) => $bgColor};
+  height: ${({ $height }) => $height};
   text-decoration: none;
   transition: transform 0.3s ease;
 
@@ -80,9 +80,9 @@ export const FolderSection = ({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      bgColor={bgColor}
-      color={color}
-      height={height || "auto"}
+      $bgColor={bgColor}
+      $color={color}
+      $height={height || "auto"}
       style={{ zIndex, top }}
     >
       <h3>{title}</h3>

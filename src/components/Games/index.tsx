@@ -32,6 +32,7 @@ function Games() {
 
       {perfil?.jogos.map((jogo) => (
         <FolderSection
+        key={jogo}
         title={`Lista de Jogos`}
         zIndex={1}
         top={-210}

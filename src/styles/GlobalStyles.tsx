@@ -15,7 +15,7 @@ export const GlobalStyles = createGlobalStyle`
   
   /* Paleta padrão (dark mode) */
   --text-color: #f5f5f5;
-  --subtitle-color: #d1d1d1;
+  --subtitle-color: #979797;
   --background-color: #242424;
 }
 

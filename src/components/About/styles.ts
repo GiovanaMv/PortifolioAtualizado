@@ -34,11 +34,14 @@ export const Icons = styled.div`
     i {
         margin: 12px;
         cursor: pointer;
-        color: rgb(238, 130, 238);
+        color: rgb(212, 78, 212);
+
+        // color: rgb(238, 130, 238);
+        // color: #9512DC;
 
         &:hover{
             // color: rgb(212, 78, 212);
-            color: rgb(0, 211, 11);
+            color: #00B9AE;
             }
     }
     font-size: 1.2rem;
@@ -53,9 +56,10 @@ export const Curriculum = styled.div`
 export const Link = styled.a`
     font-size: 1.2rem;
     cursor: pointer;
-    color: rgb(238, 130, 238);
+    color: rgb(212, 78, 212);
 
     &:hover{
-    color: rgb(0, 148, 7);
+    // color: rgb(0, 148, 7);
+    color: #00b99a;
     }
 `;

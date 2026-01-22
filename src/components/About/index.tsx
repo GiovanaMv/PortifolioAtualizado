@@ -46,10 +46,10 @@ function Sobre() {
 
             <BreveDescricao>{perfil.descricao}</BreveDescricao>
             <Curriculum>
-              <Link>
+              <Link href='https://apiportifolioatualizado-2.onrender.com/curriculo/saude' rel="noopener noreferrer">
                 baixar curriculo Saúde
               </Link>
-              <Link>
+              <Link href='https://apiportifolioatualizado-2.onrender.com/curriculo/tecnologia' rel="noopener noreferrer">
                 baixar curriculo Tecnologia
               </Link>
             </Curriculum>

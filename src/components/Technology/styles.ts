@@ -42,13 +42,35 @@ export const ModalSubtitle = styled.h4`
   color: #4d4d4d;
 `;
 
-export const ModalDescription = styled.p`
+export const ModalDescription = styled.div`
   margin-bottom: 15px;
   font-size: 14px;
 `;
 
+export const DivFormacao = styled.div`
+  margin: 12px 0px 0px 18px;
+  text-align: center;
+
+  ul {
+    li {
+    margin: 0px;
+      list-style-type: none;
+    }
+  }
+`;
+
+export const DivExperiencia = styled.div`
+   text-align: center;
+
+   ul {
+    li {
+      margin: 12px 0px 0px 18px;
+    }
+   }
+`;
+
 export const CloseButton = styled.button`
-  background: #0083ff;
+  background: rgb(212, 78, 212);
   color: #fff;
   border: none;
   padding: 8px 12px;
@@ -56,6 +78,21 @@ export const CloseButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: #0066cc;
+    background: #07c4aa;
+  }
+`;
+
+export const ItensHabilidades = styled.ul `
+  li {
+  text-align: start;
+    ul {
+      text-align: center;
+      display: flex;
+      li{
+        list-style-type: none;
+        margin: 3px 6px 2px 8px;
+        text-align: center;
+      }
+    }
   }
 `;
