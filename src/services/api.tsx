@@ -1,8 +1,8 @@
 import axios from 'axios';
 
 export const api = axios.create({
-  baseURL: 'https://apiportifolioatualizado-2.onrender.com',
-  timeout: 30000,
+  baseURL: 'https://apiportifolioatualizado-2.onrender.com'
+  // timeout: 30000,
 });
 
 export const getPerfil = async () => {
