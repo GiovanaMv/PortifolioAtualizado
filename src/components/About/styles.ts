@@ -12,6 +12,8 @@ export const PrimeiraSecao = styled.div`
 
 export const Avatar = styled.img`
     width: 200px;
+    border-radius: 100px;
+    box-shadow: 3px 6px 3px rgba(0, 0, 0, 0.63);
 `;
 
 export const Nome = styled.h1`

@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
-import { getPerfil } from "../../services/api";
+// import { useEffect, useState } from "react";
+// import { getPerfil } from "../../services/api";
+
 import { FolderSection } from "../FolderSection/FolderSection";
 import { CloseButton, DivExperiencia, DivFormacao, ItensHabilidades, ModalBox, ModalDescription, ModalTitle, Overlay, Wrapper } from "./styles";
+import { useState } from "react";
 
 interface FormacaoTecnologia {
   id: number;
@@ -23,23 +25,146 @@ interface HabilidadeTecnica {
   itens: string[];
 }
 
-interface Perfil {
+  interface Perfil {
   formacoesTecnologia: FormacaoTecnologia[];
   experienciasTecnologia: ExperienciaTecnologia[];
   habilidadesTecnicas: HabilidadeTecnica[];
 }
 
+const perfil: Perfil = {
+  formacoesTecnologia: [
+    {
+      id: 4,
+      instituicao: "UDEMY",
+      cursos: ["Java (cursando)", "Python (cursando)"],
+      ano: "2026"
+    },
+    {
+      id: 5,
+      instituicao: "Faculdade UNIAMÉRICA Centro Universitário",
+      cursos: ["Engenharia de Software (cursando)"],
+      ano: "2025"
+    },
+    {
+      id: 6,
+      instituicao: "Escola Britânica de Artes Criativas e Tecnologia EBAC",
+      cursos: ["Engenharia de Front-End", "Figma"],
+      ano: "2024"
+    }
+  ],
+  experienciasTecnologia: [
+    {
+      "id": 4,
+      "empresa": "TopPrime Seguros e Saúde",
+      "funcao": "Social Midia",
+      "ano": "2025"
+    }
+  ],
+  habilidadesTecnicas: [
+    {
+      "id": 1,
+      "grupo": "Linguagens:",
+      "itens": [
+        "Java(8/17/21)",
+        "JavaScript",
+        "HTML5 (semântico)",
+        "CSS3",
+        "SASS"
+      ]
+    },
+    {
+      "id": 2,
+      "grupo": "Frameworks & Libraries:",
+      "itens": [
+        "Spring Boot",
+        "Angular",
+        "React",
+        "Vue.js"
+      ]
+    },
+    {
+      "id": 3,
+      "grupo": "APIs:",
+      "itens": [
+        "REST / RESTful",
+        "Integração front-end com back-end",
+        "JSON",
+        "Axios / Fetch"
+      ]
+    },
+    {
+      "id": 4,
+      "grupo": "Arquitetura e Padrões:",
+      "itens": [
+        "MVC"
+      ]
+    },
+    {
+      "id": 5,
+      "grupo": "Ferramentas & Design:",
+      "itens": [
+        "Figma",
+        "Canva",
+        "Trello",
+        "Meta Business"
+      ]
+    },
+    {
+      "id": 6,
+      "grupo": "Testes:",
+      "itens": [
+        "Jest",
+        "Cypress (E2E)",
+        "Playwright"
+      ]
+    },
+    {
+      "id": 7,
+      "grupo": "Controle de versão:",
+      "itens": [
+        "Git",
+        "GitHub"
+      ]
+    },
+    {
+      "id": 8,
+      "grupo": "Banco de dados:",
+      "itens": [
+        "SQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": 9,
+      "grupo": "DevOps:",
+      "itens": [
+        "Docker",
+        "Maven"
+      ]
+    },
+    {
+      "id": 10,
+      "grupo": "Deploy & Hosting:",
+      "itens": [
+        "Render",
+        "Railway",
+        "Vercel"
+      ]
+    }
+  ]
+}
+
 function Technology() {
-  const [perfil, setPerfil] = useState<Perfil | null>(null);
+  // const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [modalOpen, setModalOpen] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
-      const data = await getPerfil();
-      setPerfil(data);
-    }
-    fetchData();
-  }, []);
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     const data = await getPerfil();
+  //     setPerfil(data);
+  //   }
+  //   fetchData();
+  // }, []);
 
   function openModal(section: string): void {
     setModalOpen(section);

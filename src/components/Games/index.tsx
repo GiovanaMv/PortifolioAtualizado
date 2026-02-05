@@ -1,23 +1,30 @@
-import { useEffect, useState } from "react";
-import { getPerfil } from "../../services/api";
+// import { useEffect, useState } from "react";
+// import { getPerfil } from "../../services/api";
 
 import { FolderSection } from "../FolderSection/FolderSection";
 import { Wrapper } from "./styles";
 
-interface Perfil {
+// interface Perfil {
+//   jogos: string[];
+// }
+
+interface Games {
   jogos: string[];
-}
+ }
+ const jogos: Games = {
+  jogos: ["https://menu-mini-jogos.vercel.app"]
+ };
 
 function Games() {
-  const [perfil, setPerfil] = useState<Perfil | null>(null);
+  // const [perfil, setPerfil] = useState<Perfil | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
-      const data = await getPerfil();
-      setPerfil(data);
-    }
-    fetchData();
-  }, []);
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     const data = await getPerfil();
+  //     setPerfil(data);
+  //   }
+  //   fetchData();
+  // }, []);
 
   return (
     <Wrapper>
@@ -30,7 +37,8 @@ function Games() {
         height="90px"
       />
 
-      {perfil?.jogos.map((jogo) => (
+      {/* {perfil?.jogos.map((jogo) => ( */}
+      {jogos?.jogos.map((jogo) => (
         <FolderSection
         key={jogo}
         title={`Lista de Jogos`}

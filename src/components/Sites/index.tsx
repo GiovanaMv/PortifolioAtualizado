@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { getPerfil } from "../../services/api";
+// import { useEffect, useState } from "react";
+// import { getPerfil } from "../../services/api";
 
 import { FolderSection } from "../FolderSection/FolderSection";
 import { Wrapper } from "./styles";
@@ -10,20 +10,39 @@ interface Site {
   valor: string;
 }
 
-interface Perfil {
-  sites: Site[];
-}
+// interface Perfil {
+//   sites: Site[];
+// }
+
+const sites: Site[] = [
+    {
+      "id": 1,
+      "tipo": "Cachorro",
+      "valor": "https://furry-facts.vercel.app"
+    },
+    {
+      "id": 2,
+      "tipo": "Signos",
+      "valor": "https://signos-angular.vercel.app"
+    },
+    {
+      "id": 3,
+      "tipo": "Books",
+      "valor": "https://mini-books-eta.vercel.app"
+    }
+  ]
+
 
 function Sites() {
-  const [perfil, setPerfil] = useState<Perfil | null>(null);
+  // const [perfil, setPerfil] = useState<Perfil | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
-      const data = await getPerfil();
-      setPerfil(data);
-    }
-    fetchData();
-  }, []);
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     const data = await getPerfil();
+  //     setPerfil(data);
+  //   }
+  //   fetchData();
+  // }, []);
 
 
   return (
@@ -38,7 +57,8 @@ function Sites() {
       />
 
       
-      {perfil?.sites.map((site, index) => (
+      {/* {perfil?.sites.map((site, index) => ( */}
+      {sites.map((site, index) => (
         <FolderSection
           key={site.id}
           title={site.tipo}

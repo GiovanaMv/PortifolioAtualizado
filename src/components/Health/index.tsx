@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
-import { getPerfil } from "../../services/api";
+// import { useEffect, useState } from "react";
+// import { getPerfil } from "../../services/api";
 import { FolderSection } from "../FolderSection/FolderSection";
 import { CloseButton, ModalBox, ModalDescription, ModalTitle, Overlay, UlExperiencia, UlFormacao, Wrapper } from "./styles";
+import { useState } from "react";
 
 interface ExperienciaSaude {
   id: number;
@@ -22,17 +23,71 @@ interface Perfil {
   formacoesSaude: FormacaoSaude[];
 }
 
+const perfil: Perfil = {
+  formacoesSaude: [
+    {
+      "id": 1,
+      "instituicao": "EDUCAC Brasil",
+      "cursos": [
+        "Fórmulas Magistrais",
+        "Bioquímica",
+        "Bacterioscopía"
+      ],
+      "ano": "2024/2026"
+    },
+    {
+      "id": 2,
+      "instituicao": "Centro de Ensino Literatus",
+      "cursos": [
+        "Técnico de Análise Clínica"
+      ],
+      "ano": "2023"
+    },
+    {
+      "id": 3,
+      "instituicao": "Cetess Instituto Educacional",
+      "cursos": [
+        "Imunologia Clínica Laboratorial",
+        "Urinálise e Fisiologia Renal"
+      ],
+      "ano": "2022"
+    }
+
+  ],
+  experienciasSaude: [
+     {
+      "id": 1,
+      "empresa": "Fórmulas da Amazônia",
+      "funcao": "Auxiliar de Laboratório (Sólidos)",
+      "ano": "2024"
+    },
+    {
+      "id": 2,
+      "empresa": "Laboratório AMAZONLIFE Medicina Ocupacional",
+      "funcao": "Técnico de Análise Clínica",
+      "ano": "2023"
+    },
+    {
+      "id": 3,
+      "empresa": "Pague Menos S.A",
+      "funcao": "Jovem Aprendiz (Auxiliar administrativo e financeiro)",
+      "ano": "2018/2019"
+    }
+  ]
+}
+
+
 function Health() {
   const [modalOpen, setModalOpen] = useState<string | null>(null);
-  const [perfil, setPerfil] = useState<Perfil | null>(null);
+  // const [perfil, setPerfil] = useState<Perfil | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
-      const data = await getPerfil();
-      setPerfil(data);
-    }
-    fetchData();
-  }, []);
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     const data = await getPerfil();
+  //     setPerfil(data);
+  //   }
+  //   fetchData();
+  // }, []);
 
   function openModal(section: string): void {
     setModalOpen(section);
