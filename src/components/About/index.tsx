@@ -42,24 +42,18 @@ const perfil: Perfil = {
       "id": 4,
       "tipo": "LinkedIn",
       "valor": "https://www.linkedin.com/in/giovana-maia1212"
+    },
+    {
+      "id": 5,
+      "tipo": "Github",
+      "valor": "https://github.com/GiovanaMv"
     }
   ],
 }
 
 function Sobre() {
-  // const [perfil, setPerfil] = useState<Perfil | null>(null);
-
-  // useEffect(() => {
-  //   async function fetchData() {
-  //     const data = await getPerfil();
-  //     setPerfil(data);
-  //   }
-  //   fetchData();
-  // }, []);
 
   return (
-    // <>
-    //   {perfil && (
         <Descricao>
           <PrimeiraSecao>
             <Avatar src={AvatarImg} alt="Avatar" />
@@ -71,6 +65,7 @@ function Sobre() {
                   {contato.tipo === 'LinkedIn' && <i className="bi bi-linkedin"></i>}
                   {contato.tipo === 'Whatsapp' && <i className="bi bi-whatsapp"></i>}
                   {contato.tipo === 'Email' && <i className="bi bi-envelope-fill"></i>}
+                  {contato.tipo === 'Github' && <i className="bi bi-github"></i>}
                 </a>
               ))}
             </Icons>
@@ -87,8 +82,5 @@ function Sobre() {
           </PrimeiraSecao>
         </Descricao>
       )}
-  //   </>
-  // )
-// }
 
 export default Sobre
